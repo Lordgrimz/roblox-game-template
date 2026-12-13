@@ -288,3 +288,7 @@ Bug reports and improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md)
 ## License
 
 [MIT-0](LICENSE) (MIT No Attribution). Use the template for any game, commercial or not, without keeping a copyright notice. Packages that Wally installs keep their own licenses.
+
+The optional [Sculta skill](.claude/skills/sculta/SKILL.md) comes from
+[wrong-nebula/sculta](https://github.com/wrong-nebula/sculta/blob/ad920b892b0e4db71b7876c4367418a1d02ffeca/SKILL.md)
+and retains its own [GPL-3.0-or-later license](.claude/skills/sculta/LICENSE).

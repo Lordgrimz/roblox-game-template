@@ -181,6 +181,19 @@ with `list_roblox_skills` and load one with `get_roblox_skill` (Roblox's docs ca
 `skill`). Where one overlaps a skill below, follow both, and this repo's skill wins on layout and
 conventions.
 
+## Optional: prototype solid props with Sculta
+
+Use [sculta](.claude/skills/sculta/SKILL.md) for parametric hard-surface parts, repeated
+cutouts and quick shape previews. Use `blender-assets` for the final Roblox mesh. The
+skill is bundled here. The Sculta executable is optional.
+
+Sculta 0.4.6 has no direct FBX export. For a Roblox prop, export a strict GLB with
+`--scene` to include all named parts. Keep generated files in `blender/out/`. Import
+the GLB into Blender and check the dimensions in studs and the pivot. If split vertices
+leave open edges, merge coincident vertices within the affected mesh and recheck seams.
+Use `blender/roblox_assets.py` to check for zero open edges, positive volume and at most
+20,000 triangles per mesh. Export the FBX and inspect the rendered preview.
+
 ## Optional: build 3D assets with headless Blender
 
 Blender runs with no window (`blender -b`), so an agent can build meshes, modular map and room
@@ -227,5 +240,6 @@ without sensitive data). This repo ships no `.mcp.json` for it. Asset build scri
 | `testing` | writing or running specs; proving a change works with a Studio playtest before calling it done |
 | `roblox-map` | designing or reviewing a level, lobby or obstacle course, including spawns, routes, visibility and places where players can get stuck |
 | `blender-assets` | building a model, modular piece or VFX texture, fixing an imported mesh, reskinning a model or generating a tileable material in Studio |
+| `sculta` | prototyping parametric solid props, patterned cutouts and mechanical shapes with Sculta before Blender export |
 
 `docs/web-dev-mental-model.md` maps web concepts to Roblox for readers coming from web work.
