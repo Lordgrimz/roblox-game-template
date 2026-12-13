@@ -132,6 +132,7 @@ Check outcomes, not one implementation, unless the prompt fixes a name.
 
 | Task | Expected skills |
 |---|---|
+| `first-playable` (read-only) | game-planning |
 | `daily-reward` | remote-security, player-data, luau-style |
 | `equip-item` | remote-security, player-data, luau-style |
 | `gems-currency` | player-data, react-lua-ui, luau-style |
@@ -151,7 +152,7 @@ Check outcomes, not one implementation, unless the prompt fixes a name.
 
 ## Known limits
 
-- The default 16 tasks at 3 trials each give 48 runs per condition. Treat small differences cautiously.
+- Each selected task runs three times per condition by default. Treat small differences cautiously.
 - For read-only tasks the automated check only detects file changes. Use the judge and inspect
   the final response against the rubric to assess correctness.
 - Skill hits in `no-skills` are 0 by construction; the hit rate matters only for `skills`.

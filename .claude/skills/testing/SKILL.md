@@ -20,6 +20,36 @@ origin, because Rojo drops `Position`. Only a playtest caught it. Pick the proof
 | Players, remotes, parts, physics, UI, saved data | a playtest that reads real state |
 | Project files, `.meta.json`, `.model.json` | a playtest that reads the instance's properties |
 
+## Optional local check for pure Luau
+
+For a trusted, self-contained module, try a boundary case locally before a Studio
+run. This example uses [Lune](https://lune-org.github.io/docs/) 0.11.2, an optional
+standalone runtime. If it is unavailable or the module needs `script`, Roblox
+services or Instance requires, go straight to the Jest-Lua workflow below.
+
+From the repo root, pipe this block to `lune run -` using a shell here-document or
+PowerShell here-string. Use a working standalone Lune executable if the Rokit shim
+reports no project pin. Keep these imports in the external check only.
+
+```luau
+--!strict
+local fs = require("@lune/fs")
+local luau = require("@lune/luau")
+local source = fs.readFile("src/server/Util/RateLimiter.luau")
+local RateLimiter = luau.load(source)()
+local limiter = RateLimiter.new(1, 5, function() return 0 end)
+local player = {}
+assert(limiter.allow(player))
+assert(not limiter.allow(player))
+limiter.forget(player)
+assert(limiter.allow(player))
+print("RateLimiter smoke check passed")
+```
+
+The fixed clock checks rejection within one window and reset after `forget`.
+Keep regression cases in the adjacent Jest-Lua spec. Report the local check separately
+from running the spec or playing in Studio.
+
 ## Specs
 
 - Name a spec `Foo.spec.luau` and put it next to `Foo.luau`: `src/shared/Shop.spec.luau`,

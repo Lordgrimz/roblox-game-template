@@ -13,6 +13,18 @@ JS. The host is not the DOM: every element is a Roblox Instance (`Frame`, `TextL
 `TextButton`, `ImageLabel`, `UIListLayout`...). Packages: `ReplicatedStorage.Packages.React`
 and `ReplicatedStorage.Packages.ReactRoblox`.
 
+## Preview a new screen or substantial redesign
+
+Sketch the main action and the most crowded state at a phone and desktop size.
+Use representative labels, counts and safe areas from the game. A quick mockup can
+be a screenshot of the existing component with sample props or a disposable layout
+study. For a mockup-only request, stop before editing production UI.
+
+Keep one production layout in React-Lua. Reuse its tokens and component boundaries.
+Compare the mounted screen with the mockup at the same viewport size. Check clipping,
+touch controls, long text and what happens while waiting for a server response.
+Report which states were seen in Studio and which remain design assumptions.
+
 ## Differences from React JS
 
 | React JS | React-Lua |

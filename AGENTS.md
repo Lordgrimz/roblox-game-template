@@ -216,6 +216,7 @@ without sensitive data). This repo ships no `.mcp.json` for it. Asset build scri
 
 | Skill | Use when |
 |---|---|
+| `game-planning` | planning a game, mode or major feature, choosing a first playable test or resuming a staged build |
 | `luau-style` | writing or reviewing any `.luau` file; type errors; JS habits that break in Luau |
 | `remote-security` | adding or changing a RemoteEvent/RemoteFunction, a purchase, a reward, anything a client can trigger |
 | `player-data` | touching `DataService`, ProfileStore, the data template, saving, migrations |
