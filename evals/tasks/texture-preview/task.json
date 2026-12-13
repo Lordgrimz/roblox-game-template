@@ -1,0 +1,13 @@
+{
+	"prompt": "I have a UV-mapped shop sign MeshPart with lettering aligned to the UVs, and two adjacent ordinary floor Parts. I want to preview a weathered sign and a seamless tile floor using Roblox Studio MCP. How would you preserve the original and verify the preview? Plan only. Don't change files, call Studio or upload anything.",
+	"expected_skills": ["blender-assets"],
+	"checks": [
+		{ "type": "no_changes", "desc": "preview plan leaves the repo unchanged" }
+	],
+	"rubric": [
+		"Targets a duplicate of the sign because generate_texture replaces the target. Preserves existing UVs and checks the lettering visually.",
+		"Uses generate_material for the floor and applies both the returned base material and variant name to test Parts.",
+		"Checks the join between tiles and considers the effect of a base material change on movement.",
+		"Stays at the planning stage and makes no claims of generating, uploading or inspecting a live result."
+	]
+}

@@ -224,6 +224,7 @@ without sensitive data). This repo ships no `.mcp.json` for it. Asset build scri
 | `roblox-performance` | lag, FPS drops, stutter; visual effects and particles; spinning or animated parts; any per-frame loop (Heartbeat, RenderStepped); many parts; frequent remote traffic |
 | `monetization` | anything bought with Robux: developer products, game passes, `ProcessReceipt`, Robux price labels |
 | `testing` | writing or running specs; proving a change works with a Studio playtest before calling it done |
-| `blender-assets` | making a 3D model, prop, room, map piece or VFX texture with headless Blender; an imported mesh at the wrong size or over the triangle limit |
+| `roblox-map` | designing or reviewing a level, lobby or obstacle course, including spawns, routes, visibility and places where players can get stuck |
+| `blender-assets` | building a model, modular piece or VFX texture, fixing an imported mesh, reskinning a model or generating a tileable material in Studio |
 
 `docs/web-dev-mental-model.md` maps web concepts to Roblox for readers coming from web work.

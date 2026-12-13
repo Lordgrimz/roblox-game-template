@@ -1,6 +1,6 @@
 ---
 name: blender-assets
-description: Building 3D assets for this game with headless Blender (blender -b) driven by Python build scripts in blender/ - meshes, props, modular map and room kits, and sprite-sheet flipbooks for ParticleEmitter VFX - exported as FBX at Roblox's documented scale and limits (20,000 triangles per mesh, 1 Blender unit = 1 stud), previewed by rendering a PNG and looking at it, then imported into Studio. Use whenever the user wants a model, mesh, prop, building, room, map piece, terrain piece, or effect texture made, asks to "use Blender", or reports an imported mesh at the wrong size, rotation or triangle count.
+description: Build Roblox models, props, modular pieces and VFX flipbooks in headless Blender. Fix mesh scale, rotation and triangle limits. Use for reskinning a mesh or generating a tileable material in Studio too. For whole-level layout and traversal use roblox-map.
 ---
 
 # Blender assets
@@ -13,7 +13,24 @@ Blender runs with no window (`-b`). You write a Python build script, run it, loo
 preview, and fix the script until it looks right. The script is the source of truth and lives in
 git. Its outputs (`blender/out/`) are gitignored and rebuilt on demand.
 
-## Setup check
+## Texture an existing asset in Studio
+
+For a surface change alone, skip the Blender build and export steps. Identify the
+target place and instance. Check which tools the connected Studio MCP exposes before
+choosing a route. If the user only wants a plan, leave Studio and uploaded assets alone.
+
+| Goal | Studio workflow |
+|---|---|
+| Reskin a MeshPart or Model | `generate_texture` replaces its target in place. Preview on a duplicate using its explicit `instance_path`. Set `keepExistingUv` when painted details must stay aligned with existing UVs. |
+| Repeat a surface across Parts | `generate_material` creates a MaterialVariant. Set each test Part's `Material` to the returned base material and `MaterialVariant` to the returned name. Check the seam across two adjacent Parts. |
+| Use an existing image | Reuse an accessible image asset ID. A reference from `store_image` is temporary. Use `upload_image` only when authorized to upload and verify the result renders on the target. |
+
+Inspect at gameplay distance under the place's lighting. Check UV seams, scale and
+readability. Changing the base material can also change friction, so retest walkable
+surfaces. Keep the original until the result is accepted. If the tools are unavailable,
+describe the manual Studio check and say which steps remain unverified.
+
+## Blender setup check
 
 ```
 blender --version
@@ -69,7 +86,7 @@ edges), and Cycles on CPU for renders (EEVEE also renders under `-b` but was 4x 
 |---|---|
 | Props (crates, furniture, rocks, signs) | One script per prop, one mesh each |
 | Rooms, buildings | Modular kit: wall, wall-with-door, floor tile, corner, stairs at a shared grid size (say 8 studs). Lay them out in Studio or from Luau, not as one giant mesh |
-| A map or level | Kit pieces plus Roblox Terrain and Parts. A whole map as one mesh breaks the triangle limit, collision and streaming |
+| A map or level | Use `roblox-map` for layout and traversal. Build modular pieces here and assemble them with Roblox Terrain and Parts. |
 | VFX | Not meshes. Roblox effects are `ParticleEmitter`, `Beam` and `Trail` (see `roblox-performance`). Blender makes their textures: animate the effect, then `roblox_assets.render_flipbook("<name>", start, end, grid=8)` writes one transparent sprite sheet, frames left to right, top to bottom. Set the emitter's `FlipbookLayout` to the matching `Grid2x2`, `Grid4x4` or `Grid8x8`. `FlipbookMode = OneShot` plays the sheet once over each particle's `Lifetime`; `FlipbookFramerate` caps at 30. Clients low on memory turn flipbooks off, so the effect must still read as a still frame |
 | Characters, creatures, organic or highly detailed models | Code-built geometry looks crude here. Prefer a free asset (Poly Haven is CC0; the script can import a downloaded `.glb`/`.fbx` and re-export) or ask the user to provide one |
 

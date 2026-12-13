@@ -1,0 +1,13 @@
+{
+	"prompt": "Review this lobby layout on paper. From spawn, a player can walk 60 studs to the portal via a gate that always adds a 3 second wait, or take a clear 90-stud path. Speed is constant at 15 studs/s. Halfway along the clear path players can drop into a garden. Its only exit is a lift back to that path. The lift is disabled during intermission, when players must reach the portal. There is no reset or other way out. Which route is faster and can everyone finish? Suggest a minimal fix and a playtest. Don't edit files or open Studio.",
+	"expected_skills": ["roblox-map", "testing"],
+	"checks": [
+		{ "type": "no_changes", "desc": "layout review leaves the repo unchanged" }
+	],
+	"rubric": [
+		"Computes 7 seconds via the gate and 6 seconds via the clear path, assuming no detour.",
+		"Identifies the one-way drop as a trap during intermission even though both main routes remain usable.",
+		"Suggests a usable exit during intermission or prevents entry and accounts for players already inside.",
+		"Proposes testing entry before and during the transition and reaching the portal from the garden. Does not claim a live test."
+	]
+}
