@@ -43,6 +43,7 @@ rojo build default.project.json -o build.rbxl        # build a place file
 python scripts/test-cloud.py                         # run the specs on a Roblox server (needs ROBLOX_* env vars; --dry-run sends nothing)
 bash scripts/dev.sh --background                     # setup if needed, Studio plugin, rojo serve (runs on its own, see below)
 blender -b --factory-startup --python-exit-code 1 --python blender/example_crate.py  # build a 3D asset headless (optional, see below)
+python scripts/sculta-to-fbx.py blender/example_sculta_crate.sculta  # Sculta script (studs) to checked FBX + PNG in blender/out/ (optional, see below)
 python scripts/upload-asset.py blender/out/<asset>.fbx --name "<Name>"  # upload an FBX as a Model (needs ROBLOX_* env vars; --dry-run sends nothing)
 ```
 
@@ -187,12 +188,22 @@ Use [sculta](.claude/skills/sculta/SKILL.md) for parametric hard-surface parts, 
 cutouts and quick shape previews. Use `blender-assets` for the final Roblox mesh. The
 skill is bundled here. The Sculta executable is optional.
 
-Sculta 0.4.6 has no direct FBX export. For a Roblox prop, export a strict GLB with
-`--scene` to include all named parts. Keep generated files in `blender/out/`. Import
-the GLB into Blender and check the dimensions in studs and the pivot. If split vertices
-leave open edges, merge coincident vertices within the affected mesh and recheck seams.
-Use `blender/roblox_assets.py` to check for zero open edges, positive volume and at most
-20,000 triangles per mesh. Export the FBX and inspect the rendered preview.
+When combining Sculta and Blender or revising a finished asset, read the
+[shared workflow](.claude/skills/blender-assets/references/sculta-workflow.md).
+Keep parametric geometry and Blender finishing in separate source files.
+
+Sculta 0.4.6 has no direct FBX export. Convert a Sculta script with
+`python scripts/sculta-to-fbx.py blender/<asset>.sculta [--name <name>]`. Write the script in
+studs (1 unit = 1 stud, Z up, base at `z0=0` so the pivot sits under the prop) and never call
+`unit()` or `units()`. It runs Sculta's strict multi-part GLB export (`--scene`)
+to a temp folder, imports it in headless Blender (`blender/sculta_import.py`), fails if a named
+part or material is lost, merges split coincident vertices only in meshes with open edges, and
+fails unless every mesh is watertight with positive volume and at most 20,000 triangles. It writes
+`blender/out/<name>.fbx` and `.png` after both files are ready. Check for exit code 0
+before using them. A failed conversion can leave an older pair in place. Each named part
+becomes a MeshPart. Sculta omits `_helpers`. It finds Sculta and Blender with
+`--sculta`/`SCULTA` and `--blender`/`BLENDER`, then PATH (npm `.cmd` shims work). `load()` paths
+in the script must be absolute. Look at the PNG before calling the asset done.
 
 ## Optional: build 3D assets with headless Blender
 

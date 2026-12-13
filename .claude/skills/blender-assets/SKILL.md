@@ -5,6 +5,10 @@ description: Build Roblox models, props, modular pieces and VFX flipbooks in hea
 
 # Blender assets
 
+For a model that combines Sculta solids with Blender detail, or a revision after
+finishing, read [Building with Sculta and Blender](references/sculta-workflow.md)
+before splitting the work into parts.
+
 Sources: Roblox Creator Docs "Blender", "General specifications" (modeling), "Importer",
 "Particle emitters", "Usage guide for assets" (Open Cloud); Blender manual "Command Line
 Arguments"; Blender's Python API docs.
@@ -57,6 +61,20 @@ without asking.
    without having looked at its preview.
 6. Tell the user how to bring it in (see "Into Studio" below). You cannot import into Studio
    from the command line.
+
+**From a Sculta script** (see `sculta`). Write `blender/<asset>.sculta` in studs without
+`unit()` or `units()`. Run `python scripts/sculta-to-fbx.py blender/<asset>.sculta` in
+place of steps 1-4. The converter imports all named parts from the GLB, checks parts and
+materials, merges split vertices where needed and rejects open meshes. On success, inspect
+`blender/out/<asset>.png` and deliver the matching FBX as in steps 5-6. Earlier files can
+remain after a failed run, so check the exit code first.
+
+If Sculta is missing from PATH, you can run the sample with npm and Blender installed.
+This downloads the pinned CLI into npm's cache if needed.
+
+```sh
+npm exec --yes --package=sculta-3d@0.4.6 -- python scripts/sculta-to-fbx.py blender/example_sculta_crate.sculta
+```
 
 `roblox_assets.py` already does the Roblox parts: an empty scene with Unit System None (1 Blender
 unit = 1 stud), the FBX settings from Roblox's Blender guide (Apply Scalings: FBX Unit Scale,

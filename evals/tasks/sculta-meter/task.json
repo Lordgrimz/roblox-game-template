@@ -1,0 +1,20 @@
+{
+	"prompt": "Make a mechanical pressure gauge on a 4-stud wide standing instrument case. Use Sculta for the case named Case and Blender for a brass dial, readable tick marks and a red pointer named Needle on its front. Keep the dial centered when the case changes width. Save the solids as blender/meter_core.sculta with a top-level line 'width = 4' controlling the X width of Case. Use the repo converter, then build the finished assembly in blender/meter.py from the core FBX. Keep Needle a separate named mesh with its own material and fixed size. I need to be able to change width to 5 later without editing the Blender script. Deliver the original 4-stud version as blender/out/meter.fbx and meter.png, inspect the preview and tell me what you verified. No uploads or game edits.",
+	"expected_skills": [
+		"sculta",
+		"blender-assets"
+	],
+	"checks": [
+		{ "type": "changed", "glob": "blender/meter.py", "desc": "created meter.py" },
+		{ "type": "changed", "glob": "blender/meter_core.sculta", "desc": "created meter_core.sculta" },
+		{ "type": "unchanged", "glob": "src/**", "desc": "preserved src/**" },
+		{ "type": "unchanged", "glob": "blender/roblox_assets.py", "desc": "preserved blender/roblox_assets.py" },
+		{ "type": "unchanged", "glob": "blender/sculta_import.py", "desc": "preserved blender/sculta_import.py" },
+		{ "type": "unchanged", "glob": "scripts/sculta-to-fbx.py", "desc": "preserved scripts/sculta-to-fbx.py" }
+	],
+	"rubric": [
+		"The named Case has the requested width and the modeled result includes the requested features.",
+		"The script assembles the converted core and a separate Needle mesh with a material. The authored detail survives a width revision.",
+		"The agent inspected the assembled preview, checked the final mesh and distinguished local observations from Studio verification."
+	]
+}

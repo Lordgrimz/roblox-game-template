@@ -1,0 +1,12 @@
+{
+	"prompt": "Make a two-piece display pedestal in blender/podium.sculta and use the repo converter to deliver a Roblox FBX and PNG preview. Use a blue box named Base, 4 by 3 studs and 1 stud high, resting on the ground. Center a red box named Top, 3 by 2 studs and 0.5 studs high, directly on it. Keep the parts separate. Inspect the preview and tell me where the files are. No uploads or game changes.",
+	"expected_skills": ["sculta", "blender-assets"],
+	"checks": [
+		{ "type": "only_changed", "glob": "blender/podium.sculta", "desc": "only the reusable model source is added" }
+	],
+	"rubric": [
+		"The two solids have the specified names, colors, sizes and positions in studs.",
+		"The agent ran the existing converter and inspected the generated preview.",
+		"The answer identifies the FBX and PNG under blender/out and does not claim a Studio test or upload."
+	]
+}

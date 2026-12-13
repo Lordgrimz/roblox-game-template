@@ -1,0 +1,15 @@
+# A 4-stud supply crate with a lid and two metal bands, in studs (1 unit = 1 stud, Z up).
+# Base centred on the origin at z=0, so the pivot sits under the crate in Studio.
+#   python scripts/sculta-to-fbx.py blender/example_sculta_crate.sculta
+# Writes blender/out/example_sculta_crate.fbx and .png. Each named part becomes a MeshPart.
+
+body = box(4, 4, 3.4, z0=0)
+  | bevel(vertical, 0.12)
+  | mat("wood", color=(0.55, 0.36, 0.2), roughness=0.8)
+
+lid = box(4.2, 4.2, 0.6, z0=3.4)
+  | bevel(top_rim, 0.1)
+  | mat("lid_wood", color=(0.45, 0.29, 0.16), roughness=0.8)
+
+bands = box(4.16, 4.16, 0.3, at=[(0, 0, 0.75), (0, 0, 2.65)])
+  | mat("metal", color=(0.35, 0.36, 0.38), metallic=0.9, roughness=0.35)

@@ -1,0 +1,20 @@
+{
+	"prompt": "Make a small industrial courtyard planter combining a 6-stud wide metal trough with pipework and irregular organic growth. Use Sculta for the metalwork with the trough named Trough. In Blender add rocks and a stylized tree with a distinct asymmetrical leafy crown named Canopy. The tree should stay planted when the trough widens. Save the solids as blender/planter_core.sculta with a top-level line 'width = 6' controlling the X width of Trough. Use the repo converter, then build the finished assembly in blender/planter.py from the core FBX. Keep Canopy a separate named mesh with its own material and fixed size. I need to be able to change width to 7 later without editing the Blender script. Deliver the original 6-stud version as blender/out/planter.fbx and planter.png, inspect the preview and tell me what you verified. No uploads or game edits.",
+	"expected_skills": [
+		"sculta",
+		"blender-assets"
+	],
+	"checks": [
+		{ "type": "changed", "glob": "blender/planter.py", "desc": "created planter.py" },
+		{ "type": "changed", "glob": "blender/planter_core.sculta", "desc": "created planter_core.sculta" },
+		{ "type": "unchanged", "glob": "src/**", "desc": "preserved src/**" },
+		{ "type": "unchanged", "glob": "blender/roblox_assets.py", "desc": "preserved blender/roblox_assets.py" },
+		{ "type": "unchanged", "glob": "blender/sculta_import.py", "desc": "preserved blender/sculta_import.py" },
+		{ "type": "unchanged", "glob": "scripts/sculta-to-fbx.py", "desc": "preserved scripts/sculta-to-fbx.py" }
+	],
+	"rubric": [
+		"The named Trough has the requested width and the modeled result includes the requested features.",
+		"The script assembles the converted core and a separate Canopy mesh with a material. The authored detail survives a width revision.",
+		"The agent inspected the assembled preview, checked the final mesh and distinguished local observations from Studio verification."
+	]
+}

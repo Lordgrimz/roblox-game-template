@@ -144,11 +144,30 @@ Check outcomes, not one implementation, unless the prompt fixes a name.
 | `abilities-folder` | rojo-workflow, luau-style |
 | `shop-bundle-spec` (hidden spec for `--runtime-cmd`) | testing, luau-style |
 | `blender-bench` (needs Blender on `PATH`) | blender-assets |
+| `sculta-prop` (needs Sculta and Blender on `PATH`) | sculta, blender-assets |
+| `sculta-meter`, `sculta-facade`, `sculta-planter` (Sculta and Blender) | sculta, blender-assets |
 | `spark-flipbook` (needs Blender on `PATH`) | blender-assets |
 | `blocked-route` (read-only) | roblox-map, testing |
 | `texture-preview` (read-only) | blender-assets |
 | `contributing-typo` | none |
 | `explain-purchase-flow` (read-only) | none |
+
+## Sculta conversion
+
+Run the model task from the repo root with its hidden Blender check. The check opens
+the delivered PNG and reimports the FBX to verify both parts, their placement,
+dimensions, colors and mesh health. Inspect the runtime result separately because
+the runner's general pass flag covers only the source changes and static checks.
+
+```sh
+python evals/run.py --tasks sculta-prop --trials 1 --source worktree --runtime-cmd "blender -b --factory-startup --python-exit-code 1 --python check_podium.py"
+```
+
+For the three assembly tasks, run with `--tasks sculta-meter,sculta-facade,sculta-planter --keep`.
+Check the transcripts for use of the shared workflow. In each retained snapshot inspect the
+assembled PNG, reimport the FBX and record the named part dimensions and materials. Change
+only the core width as requested, rerun the converter and unchanged Blender script, and
+compare the new FBX and preview. A source check alone cannot verify a successful revision.
 
 ## Known limits
 
